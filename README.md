@@ -63,7 +63,7 @@ This deployment enforces defense-in-depth across identity, networking, compute, 
 	Configured GitHub Actions with a Service Principal scoped strictly to the target Resource Group (Contributor).	Follows least-privilege blast-radius containment across automation pipelines.
 
 ## Repository Structure
-
+```text
 enterprise-rag-aks/
 ├── .github/
 │   └── workflows/
@@ -85,3 +85,4 @@ enterprise-rag-aks/
 │   ├── variables.tf              # Parameterized region, SKU & CIDR configurations
 │   └── outputs.tf                # Cluster name, RG & ACR login server outputs
 └── .gitignore                    # Excludes Terraform state, caches & local secrets
+```
