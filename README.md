@@ -3,6 +3,7 @@
 A production-grade, cloud-native Retrieval-Augmented Generation (RAG) platform engineered on Microsoft Azure. Provisioned declaratively with Terraform, packaged via Helm, and deployed through a zero-downtime GitHub Actions CI/CD pipeline, this system enables secure PDF ingestion, vector semantic search using Qdrant, and context-grounded answer synthesis powered by Google Gemini.
 ## Architecture Diagram
 
+```mermaid
 flowchart TB
     User([End User / Browser]) -->|HTTP :80| LB[Azure Standard Load Balancer<br/>&lt;Public-IP&gt;:80]
 
@@ -31,7 +32,7 @@ flowchart TB
     Node -.->|Managed Identity AcrPull| ACR
     Secret -.->|Env Var Injection| API
     API -->|HTTPS Egress via LB| Gemini
-
+```
 
 ## Core Tech Stack
 
