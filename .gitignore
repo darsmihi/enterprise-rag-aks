@@ -1,0 +1,14 @@
+@"
+.venv/
+.venv_erp/
+__pycache__/
+*.pyc
+.env
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+.DS_Store
+.vscode/
+"@ | Out-File -FilePath .gitignore -Encoding utf8
