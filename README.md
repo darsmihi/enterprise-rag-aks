@@ -5,26 +5,26 @@ A production-grade, cloud-native Retrieval-Augmented Generation (RAG) platform e
 
 ```mermaid
 flowchart TB
-    User([End User / Browser]) -->|HTTP :80| LB[Azure Standard Load Balancer<br/>&lt;Public-IP&gt;:80]
+    User([End User / Browser]) -->|HTTP :80| LB["Azure Standard Load Balancer<br/>&lt;Public-IP&gt;:80"]
 
-    subgraph VNet[Azure VNet 10.0.0.0/16]
-        subgraph NSG[NSG: Allow 80 & 443 | Deny SSH/RDP]
-            subgraph Subnet[AKS Subnet 10.0.1.0/24 - Azure CNI]
-                SvcAPI[K8s Service: LoadBalancer<br/>NodePort :31963]
-                SvcQdrant[K8s Service: ClusterIP<br/>10.1.100.73:6333]
+    subgraph VNet["Azure VNet 10.0.0.0/16"]
+        subgraph NSG["NSG: Allow 80 & 443 | Deny SSH/RDP"]
+            subgraph Subnet["AKS Subnet 10.0.1.0/24 - Azure CNI"]
+                SvcAPI["K8s Service: LoadBalancer<br/>NodePort :31963"]
+                SvcQdrant["K8s Service: ClusterIP<br/>10.1.100.73:6333"]
 
-                subgraph Node[AKS Worker Node VM]
-                    API[Pod: rag-api<br/>FastAPI :8000 - Non-Root]
-                    Qdrant[Pod: qdrant<br/>Vector DB :6333]
+                subgraph Node["AKS Worker Node VM"]
+                    API["Pod: rag-api<br/>FastAPI :8000 - Non-Root"]
+                    Qdrant["Pod: qdrant<br/>Vector DB :6333"]
                 end
             end
         end
     end
 
-    PVC[(Azure Managed Disk<br/>PersistentVolume)]
-    ACR[(Azure Container Registry)]
-    Secret[Kubernetes Secret<br/>GEMINI_API_KEY]
-    Gemini([Google Gemini API])
+    PVC[("Azure Managed Disk<br/>PersistentVolume")]
+    ACR[("Azure Container Registry")]
+    Secret["Kubernetes Secret<br/>GEMINI_API_KEY"]
+    Gemini(["Google Gemini API"])
 
     LB --> SvcAPI --> API
     API --> SvcQdrant --> Qdrant
@@ -32,6 +32,7 @@ flowchart TB
     Node -.->|Managed Identity AcrPull| ACR
     Secret -.->|Env Var Injection| API
     API -->|HTTPS Egress via LB| Gemini
+
 ```
 
 ## Core Tech Stack
